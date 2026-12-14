@@ -1,4 +1,4 @@
-GYMBRO 0.2 - diario personale
+GYMBRO 0.2.1 - diario personale
 
 Pubblicazione senza installazioni (GitHub Pages):
 1. Accedi a github.com con un account personale e crea un repository pubblico chiamato gymbro.
@@ -13,3 +13,5 @@ Uso: Schede > Carica scheda dimostrativa (oppure importa JSON) > Inizia. Modific
 Formato scheda: schema gymbro.scheda.v1; nome; esercizi con nome, gruppo, attrezzo, origine, recuperoSecondi, serie (array di oggetti kg e ripetizioni). Attrezzi: manubri (coppia), manubrio (singolo), bilanciere, sagomato, corpo_libero, altro. kg = dischi per singolo manubrio, dischi totali sul bilanciere, carico totale per altro; corpo libero = 0. Ripetizioni: per serie; nel caso di rematore a un braccio annotare chiaramente se i lati sono stati registrati separatamente. Origine: PT, Riscaldamento, Extra. I risultati contengono serie previste e reali con flag fatta, note e ripetizioni in riserva. Solo serie fatte entrano nelle statistiche. Le tare sono 2, 3 e 6 kg rispettivamente.
 
 Limiti: prototipo statico HTML/CSS/JavaScript (nessun build), archivio localStorage, nessun account o sincronizzazione, backup manuale, statistiche di base senza grafici temporali. Il riscaldamento completo e le schede vere non sono ancora precaricati. Gli esercizi a durata, il conteggio per lato e il volume a corpo libero richiedono un modello dati piu articolato. I risultati conclusi non si modificano ancora. Il timer conserva la scadenza, ma audio a schermo bloccato non garantito su iOS. I dati sono separati per browser/origine: effettua backup regolari. Il ripristino sostituisce l'archivio; importa solo backup generati da Gymbro e di cui ti fidi.
+
+Schermo sempre acceso (v0.2.1): attivo per impostazione predefinita, disattivabile in Impostazioni > Preferenze di allenamento. Richiede Screen Wake Lock API. Gymbro rilascia il blocco quando passa in background e lo richiede al ritorno in primo piano. Il blocco manuale e le decisioni di risparmio energetico di iOS restano disponibili. Controlla l'indicatore durante l'allenamento; se non attivo puoi toccarlo per riprovare. La preferenza e inclusa nei backup. L'importazione JSON e invariata.

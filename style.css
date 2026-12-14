@@ -55,3 +55,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-version{color:var(--accent);font-weight:750}
 
 .inline-link{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;padding:4px 0;min-height:44px;display:inline-block}
+
+/* v0.2.1: screen wake lock controls, without altering the viewport or navigation. */
+.wake-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:12px 0;color:var(--text)}
+.wake-option span{min-width:0;flex:1}
+.wake-option small{display:block;margin-top:3px}
+.wake-option input[type=checkbox]{width:24px;min-width:24px;height:24px;min-height:24px;flex:0 0 24px;accent-color:var(--accent);padding:0}
+.wake-status{display:block;width:100%;text-align:left;color:var(--muted);font-size:12px;min-height:44px;padding:8px 10px;margin:6px 0 10px}
+.wake-status[data-state=on]{color:var(--accent);border-color:#51663c}
