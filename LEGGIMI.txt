@@ -1,4 +1,4 @@
-GYMBRO 0.1 - prototipo personale
+GYMBRO 0.2 - diario personale
 
 Pubblicazione senza installazioni (GitHub Pages):
 1. Accedi a github.com con un account personale e crea un repository pubblico chiamato gymbro.
@@ -8,7 +8,7 @@ Pubblicazione senza installazioni (GitHub Pages):
 5. Apri l'app almeno una volta online affinche il service worker possa salvare i file offline. Poi prova in modalita aereo.
 Non caricare mai i risultati, i backup o le schede personali sul repository pubblico.
 
-Uso: Schede > Carica scheda dimostrativa (oppure importa JSON) > Inizia. Modifica i valori e conferma ogni serie. Il recupero parte automaticamente. Aggiungi eventuali extra. Concludi e salva, poi Diario > Esporta risultati per ChatGPT. Invia il JSON nella chat Pump. Per una copia completa: Inizio > Esporta copia completa.
+Uso: Schede > Carica scheda dimostrativa (oppure importa JSON) > Inizia. Modifica i valori e conferma ogni serie. Il recupero parte automaticamente. Aggiungi eventuali extra. Concludi e salva, poi Diario > Esporta risultati per ChatGPT. Invia il JSON nella chat Pump. Per una copia completa: Impostazioni (ingranaggio in alto) > Archivio e copie di sicurezza > Esporta copia completa. Nelle Impostazioni puoi anche salvare o rimuovere il nickname, consultare le tare e avviare la diagnostica. Inizio mostra i dati delle sessioni concluse nella settimana locale (lunedi-domenica) e l'ultima sessione. La durata comprende recuperi e pause. Il nickname e facoltativo e incluso nelle copie complete; i vecchi archivi rimangono compatibili.
 
 Formato scheda: schema gymbro.scheda.v1; nome; esercizi con nome, gruppo, attrezzo, origine, recuperoSecondi, serie (array di oggetti kg e ripetizioni). Attrezzi: manubri (coppia), manubrio (singolo), bilanciere, sagomato, corpo_libero, altro. kg = dischi per singolo manubrio, dischi totali sul bilanciere, carico totale per altro; corpo libero = 0. Ripetizioni: per serie; nel caso di rematore a un braccio annotare chiaramente se i lati sono stati registrati separatamente. Origine: PT, Riscaldamento, Extra. I risultati contengono serie previste e reali con flag fatta, note e ripetizioni in riserva. Solo serie fatte entrano nelle statistiche. Le tare sono 2, 3 e 6 kg rispettivamente.
 
