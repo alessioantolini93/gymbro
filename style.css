@@ -36,3 +36,6 @@ body{overflow:hidden;overscroll-behavior:none}
 #screen{overscroll-behavior:contain}
 header{padding-top:max(22px,env(safe-area-inset-top,0px))}
 nav{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+
+/* v0.1.4: keep navigation controls comfortably above the home indicator */
+nav{padding-bottom:calc(max(6px,env(safe-area-inset-bottom,0px)) + 12px)}
