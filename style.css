@@ -15,3 +15,17 @@ nav button span{overflow-wrap:anywhere}
 #timer{width:calc(100% - 16px);max-width:710px;overflow-wrap:anywhere}
 .timerbuttons{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:360px){.set{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 40px;gap:4px}nav button span{font-size:9px}}
+
+/* v0.1.2: stable mobile shell, without fixed navigation or timer */
+html{height:100%;overflow-x:hidden}
+body{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:100vh;height:100dvh;min-height:0;max-width:740px;width:100%;overflow:visible;margin:0 auto}
+#screen{grid-row:1;min-width:0;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+main{padding-bottom:32px}
+nav{grid-row:3;position:static;transform:none;width:100%;max-width:100%;margin:0;left:auto;right:auto;bottom:auto;z-index:auto}
+#timer{grid-row:2;position:static;transform:none;width:calc(100% - 16px);max-width:710px;margin:4px auto;left:auto;right:auto;bottom:auto;z-index:auto}
+#timer[hidden]{display:none}
+#toast{position:absolute;top:max(15px,env(safe-area-inset-top));z-index:20}
+button{touch-action:manipulation}
+input,textarea,select{font-size:16px!important}
+input[type=file]{width:100%;max-width:100%;overflow:hidden}
+body,main,header,section,.cols,.set{box-sizing:border-box}
