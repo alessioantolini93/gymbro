@@ -1,0 +1,15 @@
+GYMBRO 0.1 - prototipo personale
+
+Pubblicazione senza installazioni (GitHub Pages):
+1. Accedi a github.com con un account personale e crea un repository pubblico chiamato gymbro.
+2. Estrai questo ZIP, apri il repository, scegli Add file > Upload files e carica i file contenuti nella cartella (index.html deve stare nella radice). Conferma il commit.
+3. Settings > Pages > Build and deployment: Deploy from a branch, main, / (root), Save.
+4. Apri l'indirizzo HTTPS fornito da Pages in Safari su iPhone. Usa Condividi > Aggiungi alla schermata Home; se disponibile, attiva Apri come app web.
+5. Apri l'app almeno una volta online affinche il service worker possa salvare i file offline. Poi prova in modalita aereo.
+Non caricare mai i risultati, i backup o le schede personali sul repository pubblico.
+
+Uso: Schede > Carica scheda dimostrativa (oppure importa JSON) > Inizia. Modifica i valori e conferma ogni serie. Il recupero parte automaticamente. Aggiungi eventuali extra. Concludi e salva, poi Diario > Esporta risultati per ChatGPT. Invia il JSON nella chat Pump. Per una copia completa: Inizio > Esporta copia completa.
+
+Formato scheda: schema gymbro.scheda.v1; nome; esercizi con nome, gruppo, attrezzo, origine, recuperoSecondi, serie (array di oggetti kg e ripetizioni). Attrezzi: manubri (coppia), manubrio (singolo), bilanciere, sagomato, corpo_libero, altro. kg = dischi per singolo manubrio, dischi totali sul bilanciere, carico totale per altro; corpo libero = 0. Ripetizioni: per serie; nel caso di rematore a un braccio annotare chiaramente se i lati sono stati registrati separatamente. Origine: PT, Riscaldamento, Extra. I risultati contengono serie previste e reali con flag fatta, note e ripetizioni in riserva. Solo serie fatte entrano nelle statistiche. Le tare sono 2, 3 e 6 kg rispettivamente.
+
+Limiti: prototipo statico HTML/CSS/JavaScript (nessun build), archivio localStorage, nessun account o sincronizzazione, backup manuale, statistiche di base senza grafici temporali. Il riscaldamento completo e le schede vere non sono ancora precaricati. Gli esercizi a durata, il conteggio per lato e il volume a corpo libero richiedono un modello dati piu articolato. I risultati conclusi non si modificano ancora. Il timer conserva la scadenza, ma audio a schermo bloccato non garantito su iOS. I dati sono separati per browser/origine: effettua backup regolari. Il ripristino sostituisce l'archivio; importa solo backup generati da Gymbro e di cui ti fidi.
