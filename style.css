@@ -63,3 +63,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wake-option input[type=checkbox]{width:24px;min-width:24px;height:24px;min-height:24px;flex:0 0 24px;accent-color:var(--accent);padding:0}
 .wake-status{display:block;width:100%;text-align:left;color:var(--muted);font-size:12px;min-height:44px;padding:8px 10px;margin:6px 0 10px}
 .wake-status[data-state=on]{color:var(--accent);border-color:#51663c}
+
+/* v0.3: armory, without changes to the iPhone shell. */
+.plate-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;margin:8px 0}
+.plate-row button{padding:5px;font-size:21px}
+.plate-label{color:var(--muted);font-size:12px}
+.arm-warning{border-left:3px solid #e6b96b;background:#302a21;color:#f1d39f;padding:8px 10px;border-radius:4px;font-size:12px;margin:9px 0;overflow-wrap:anywhere}
+.arm-result{background:#121719;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.arm-bounds{margin-top:12px}
+.arm-bounds>div{background:var(--panel);border-radius:8px;padding:9px}
+.arm-bounds b{display:block;color:var(--accent);margin-top:4px}
+.arm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arm-chips button{padding:7px 10px;font-size:13px}
