@@ -1,0 +1,69 @@
+{
+  "schema": "gymbro.scheda.v2",
+  "nome": "Esempio modalità di registrazione",
+  "esercizi": [
+    {
+      "nome": "Spinte su panca piana",
+      "gruppo": "Pettorali",
+      "attrezzo": "manubri",
+      "modalita": "standard",
+      "origine": "PT",
+      "recuperoSecondi": 90,
+      "serie": [
+        {
+          "kg": 4,
+          "ripetizioni": 10
+        }
+      ]
+    },
+    {
+      "nome": "Rematore singolo",
+      "gruppo": "Dorsali",
+      "attrezzo": "manubrio",
+      "modalita": "unilaterale",
+      "attrezziPerRipetizione": 1,
+      "origine": "PT",
+      "recuperoSecondi": 90,
+      "serie": [
+        {
+          "kg": 4,
+          "sinistra": 10,
+          "destra": 10
+        }
+      ]
+    },
+    {
+      "nome": "Salto con la corda",
+      "gruppo": "Altro",
+      "attrezzo": "corpo_libero",
+      "modalita": "durata",
+      "origine": "Riscaldamento",
+      "recuperoSecondi": 30,
+      "serie": [
+        {
+          "kg": 0,
+          "secondi": 30
+        },
+        {
+          "kg": 0,
+          "secondi": 30
+        }
+      ]
+    },
+    {
+      "nome": "Trazioni negative",
+      "gruppo": "Dorsali",
+      "attrezzo": "corpo_libero",
+      "modalita": "tempo",
+      "origine": "PT",
+      "recuperoSecondi": 90,
+      "serie": [
+        {
+          "kg": 0,
+          "ripetizioni": 3,
+          "eccentricaSecondi": 5
+        }
+      ]
+    }
+  ]
+}

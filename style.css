@@ -81,3 +81,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .library-card p{overflow-wrap:anywhere}
 #libraryList{min-width:0}
 #libSearch{width:100%;min-width:0}
+
+/* v0.4.1: new set editors and execution timer; no viewport changes. */
+.advanced-set{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
+.advanced-done{border-color:#51663c}
+.mode-field{margin:6px 0 0;min-width:0}
+.mode-field span{display:block;margin-bottom:4px}
+.mode-field input{min-width:0}
+.execution-box{margin-top:10px;padding:10px;background:#17242b;border:1px solid #496678;border-radius:10px}
+.execution-clock{font-size:30px;font-weight:750;color:#9ad5ec;font-variant-numeric:tabular-nums}
+.execution-box .actions button{min-width:0;padding:7px;overflow-wrap:anywhere}
+.execution-box p,.metric-detail{margin:5px 0;font-size:13px}
