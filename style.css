@@ -75,3 +75,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .arm-bounds b{display:block;color:var(--accent);margin-top:4px}
 .arm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .arm-chips button{padding:7px 10px;font-size:13px}
+
+/* v0.4.0: exercise library; existing viewport and navigation unchanged. */
+.library-card h2{margin-top:8px;overflow-wrap:anywhere}
+.library-card p{overflow-wrap:anywhere}
+#libraryList{min-width:0}
+#libSearch{width:100%;min-width:0}
