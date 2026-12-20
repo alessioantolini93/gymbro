@@ -56,3 +56,22 @@ return 'PASS: editor, all mode fields, superserie, resize rounds, discard, dupli
 }
 
 console.log(editorSuite(fs.readFileSync(path.resolve(__dirname,'../app.js'),'utf8')));
+
+
+function backupSuite(source){
+const handlers={},nodes={},stored={};
+const node=s=>nodes[s]??={innerHTML:'',hidden:true,textContent:'',dataset:{},scrollTop:0,scrollLeft:0,classList:{toggle(){}},setAttribute(){},removeAttribute(){}};
+const doc={visibilityState:'visible',activeElement:null,querySelector:s=>node(s),querySelectorAll:()=>[],addEventListener:(k,fn)=>(handlers[k]??=[]).push(fn)};
+const a=new Function('document','localStorage','window','navigator','location','confirm','setTimeout','clearTimeout','setInterval','requestAnimationFrame',source+'\nreturn {get db(){return db},storeProtocol,protocolSnapshot,start,protocols,total,armoryData,storeArmory,paintWorkoutWarning,normalize,go};')(doc,{getItem:k=>stored[k]??null,setItem:(k,v)=>stored[k]=v},{scrollTo(){},addEventListener(){}},{},{protocol:'file:'},()=>true,()=>0,()=>{},()=>0,fn=>fn());
+const check=(x,m)=>{if(!x)throw Error(m);};
+const e=(nome)=>({nome,attrezzo:'manubri',gruppo:'Altro',serie:[{kg:4,ripetizioni:10},{kg:4,ripetizioni:10}]});
+const p=a.storeProtocol({schema:'gymbro.protocollo.v1',nome:'Synthetic pair',blocchi:[{nome:'Pair',tipo:'superserie',giri:2,recuperoEsercizi:5,recuperoGiri:35,esercizi:[e('First'),e('Second')]}]});
+const data=a.protocolSnapshot(p);a.start({id:p.id,nome:p.nome,...data});const s=a.db.attiva;
+const click=(act,i,j)=>{for(const fn of handlers.click||[])fn({target:{closest:()=>({dataset:{act,i:String(i),j:String(j)}})}});};
+click('done',0,0);check(a.db.timer.nome==='First'&&a.db.timer.deadline-Date.now()>4000,'superset intermediate rest');
+click('done',1,0);check(a.db.timer.nome==='Second'&&a.db.timer.deadline-Date.now()>34000,'superset round rest');
+const backup=JSON.parse(JSON.stringify(a.db));
+const restore=handlers.change[0];return Promise.resolve(restore({target:{id:'restore',dataset:{},files:[{text:async()=>JSON.stringify({schema:'gymbro.backup.v1',dati:backup})}]}})).then(()=>{check(a.protocols().length===1&&a.db.attiva.blocchi.length===1,'restore protocols and active block');check(a.db.attiva.esercizi[0].reali[0].fatta&&a.total(a.db.attiva)===240,'restore actuals and volume');return 'PASS: superserie timer and complete backup restoration';});
+}
+
+backupSuite(fs.readFileSync(path.resolve(__dirname,'../app.js'),'utf8')).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
