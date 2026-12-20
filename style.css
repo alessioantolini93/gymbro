@@ -92,3 +92,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .execution-clock{font-size:30px;font-weight:750;color:#9ad5ec;font-variant-numeric:tabular-nums}
 .execution-box .actions button{min-width:0;padding:7px;overflow-wrap:anywhere}
 .execution-box p,.metric-detail{margin:5px 0;font-size:13px}
+
+/* v0.4.3: Essenzialita. */
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;letter-spacing:2.5px}
+.brand-athlete{width:44px;height:31px;flex:0 0 44px;display:block}
+@media(max-width:350px){.brand{font-size:21px;letter-spacing:1.6px}.brand-athlete{width:36px;height:26px;flex-basis:36px}}
+.back-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.back-heading h1{margin:0;min-width:0;overflow-wrap:anywhere}
+.back-arrow{width:44px;height:44px;flex:0 0 44px;padding:0;font-size:32px;line-height:1;color:var(--accent);display:grid;place-items:center}
+.secondary-details{margin:10px 0;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:#171c1f;min-width:0}
+.secondary-details>summary{min-height:44px;line-height:1.4;padding:12px 0;color:var(--muted);font-size:13px;font-weight:650;cursor:pointer}
+.secondary-details[open]{padding-bottom:10px}
+.secondary-details[open]>summary{color:var(--accent)}
+section .secondary-details{margin-bottom:0}
+[hidden]{display:none!important}
