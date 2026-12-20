@@ -32,3 +32,27 @@ return 'PASS: protocol validation, snapshots, v3 round trip, all modes, skipped 
 }
 
 console.log(suite(fs.readFileSync(path.resolve(__dirname,'../app.js'),'utf8')));
+
+
+function editorSuite(source){
+const handlers={},nodes={},stored={};let confirmValue=true;
+const node=s=>nodes[s]??={innerHTML:'',hidden:true,textContent:'',dataset:{},scrollTop:0,scrollLeft:0,classList:{toggle(){}},setAttribute(){},removeAttribute(){}};
+const d={visibilityState:'visible',activeElement:null,querySelector:s=>node(s),querySelectorAll:()=>[],addEventListener:(k,fn)=>(handlers[k]??=[]).push(fn)};
+const a=new Function('document','localStorage','window','navigator','location','confirm','setTimeout','clearTimeout','setInterval','requestAnimationFrame',source+'\nreturn {get db(){return db},get page(){return page},get planView(){return planView},get dirty(){return protoDirty},draftProtocol,go,goBack,libTransaction,createCatalogExercise,protocols,protoEditor,storeProtocol};')(d,{getItem:k=>stored[k]??null,setItem:(k,v)=>stored[k]=v},{scrollTo(){},addEventListener(){}},{},{protocol:'file:'},()=>confirmValue,()=>0,()=>{},()=>0,fn=>fn());
+const check=(x,m)=>{if(!x)throw Error(m);};
+const fire=(k,target)=>{for(const fn of handlers[k]||[])fn({target});};
+const click=(act,i=0,j=0,id)=>fire('click',{closest:()=>({dataset:{act,i:String(i),j:String(j),id}})});
+const change=(key,value,b=0,e=-1,r=-1,min=0,max=1800)=>fire('change',{dataset:{proto:key,b:String(b),e:String(e),r:String(r)},value:String(value),min:String(min),max:String(max)});
+const first=a.libTransaction(()=>a.createCatalogExercise('Synthetic one','Altro','corpo_libero')),second=a.libTransaction(()=>a.createCatalogExercise('Synthetic two','Altro','manubri'));
+a.go('import');a.go('protocols');click('protoNew');check(a.page==='protocolEdit','editor route');
+change('name','Two rounds');change('tipo','superserie');node('#protoPick-0').value=first.id;click('protoExAdd');node('#protoPick-0').value=second.id;click('protoExAdd');
+change('modalita','unilaterale',0,1);change('factor',2,0,1);change('sinistra',7,0,1,0,0,1000);change('destra',8,0,1,0,0,1000);change('kg',4,0,1,0,0,1000);change('giri',3,0,-1,-1,1,50);change('recuperoGiri',45,0);
+check(a.draftProtocol().blocchi[0].esercizi[1].serie.length===3&&a.draftProtocol().blocchi[0].esercizi[1].attrezziPerRipetizione===2,'editor row fields');
+confirmValue=false;a.goBack();check(a.page==='protocolEdit','unsaved guard');confirmValue=true;click('protoSave');check(a.page==='protocols'&&a.protocols().length===1,'save editor');
+let p=a.protocols()[0];check(p.blocchi[0].tipo==='superserie'&&p.blocchi[0].giri===3&&p.blocchi[0].recuperoGiri===45&&p.blocchi[0].esercizi[1].serie[0].sinistra===7,'saved editor values');
+click('protoEdit',0,0,p.id);change('name','Abandoned');a.goBack();click('protoEdit',0,0,p.id);check(a.draftProtocol().nome==='Two rounds','discard draft');
+click('protoDuplicate');check(a.protocols().length===2,'duplicate');click('protoEdit',0,0,p.id);click('protoDelete');check(a.protocols().length===1,'delete');
+return 'PASS: editor, all mode fields, superserie, resize rounds, discard, duplicate/delete';
+}
+
+console.log(editorSuite(fs.readFileSync(path.resolve(__dirname,'../app.js'),'utf8')));
