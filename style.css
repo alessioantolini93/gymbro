@@ -117,3 +117,6 @@ section .secondary-details{margin-bottom:0}
 .next-ex{border-left:3px solid var(--accent);padding-left:9px}
 .circuit-row{padding:4px 0}
 .proto-row{border-top:1px solid var(--line);padding:6px 0}
+
+/* Autonomia */
+.plan-item h2{margin:5px 0}.plan-item .row>div:first-child{flex:1;min-width:0}.plan-moves{display:flex;gap:4px;flex-shrink:0}.plan-moves button{min-width:44px;padding:4px 10px}.plan-protocol{border-color:var(--accent)}.plan-block{padding:10px 0;border-top:1px solid var(--line)}
