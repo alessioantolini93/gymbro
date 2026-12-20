@@ -1,0 +1,83 @@
+{
+  "schema": "gymbro.protocollo.v1",
+  "nome": "Esempio riscaldamento",
+  "blocchi": [
+    {
+      "nome": "Attivazione",
+      "tipo": "sequenziale",
+      "esercizi": [
+        {
+          "nome": "Corda",
+          "attrezzo": "corpo_libero",
+          "modalita": "durata",
+          "origine": "Riscaldamento",
+          "recuperoSecondi": 30,
+          "serie": [
+            {
+              "kg": 0,
+              "secondi": 30
+            },
+            {
+              "kg": 0,
+              "secondi": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Circuito",
+      "tipo": "circuito",
+      "giri": 2,
+      "recuperoEsercizi": 0,
+      "recuperoGiri": 30,
+      "esercizi": [
+        {
+          "nome": "Push-up",
+          "attrezzo": "corpo_libero",
+          "origine": "Riscaldamento",
+          "serie": [
+            {
+              "kg": 0,
+              "ripetizioni": 8
+            },
+            {
+              "kg": 0,
+              "ripetizioni": 8
+            }
+          ]
+        },
+        {
+          "nome": "Chest row",
+          "attrezzo": "corpo_libero",
+          "origine": "Riscaldamento",
+          "serie": [
+            {
+              "kg": 0,
+              "ripetizioni": 8
+            },
+            {
+              "kg": 0,
+              "ripetizioni": 8
+            }
+          ]
+        },
+        {
+          "nome": "Knee raise",
+          "attrezzo": "corpo_libero",
+          "origine": "Riscaldamento",
+          "serie": [
+            {
+              "kg": 0,
+              "ripetizioni": 5
+            },
+            {
+              "kg": 0,
+              "ripetizioni": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
