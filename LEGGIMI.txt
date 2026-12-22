@@ -1,4 +1,4 @@
-GYMBRO 0.5 - diario personale
+GYMBRO 0.5.1 - diario personale
 
 Pubblicazione senza installazioni (GitHub Pages):
 1. Accedi a github.com con un account personale e crea un repository pubblico chiamato gymbro.
@@ -31,3 +31,5 @@ Icona Home: rielaborazione vettoriale del concept approvato (atleta senza scritt
 Autonomia: Schede > Nuova scheda o Altre azioni > Modifica/Duplica/Esporta. Aggiungi esercizi dalla libreria, protocolli come copie indipendenti, blocchi sequenziali/circuiti/superserie. Riordina gli elementi e i contenuti con frecce. Le ultime serie completate compatibili per identita, attrezzo, modalita e fattore unilaterale precompilano un nuovo esercizio, con carichi espressi come registrati (soli dischi ove previsto); verifica sempre i carichi. Senza storico: 3 serie, valori iniziali per modalita, 90 s recupero. Le schede semplici mantengono v1/v2, le modulari v3; i metadati editorGruppo/editorNome/editorSingoli sono opzionali e non cambiano la rappresentazione delle serie. Salvataggio transazionale, bozze separate da storico e sessioni attive.
 
 Icona Home v0.5: manubrio geometrico senza semicerchi, adattamento vettoriale su Titanium; l'intestazione interna mantiene il marchio precedente. Prima di reinstallare su iOS, esportare il backup completo.
+
+Gymbro Cloud: Impostazioni > Gymbro Cloud. Accesso email/password personale. Salvataggio locale sempre attivo; copie cloud versionate quando online e in primo piano. Nessun dato privato nel repository. La chiave pubblicabile identifica l'app, il JWT dell'utente autorizza l'accesso tramite RLS. Un archivio locale vuoto non sovrascrive una copia cloud; conflitti richiedono scelta esplicita, revisioni precedenti immutabili. Vengono mostrate le ultime 30 revisioni; nessuna eliminazione automatica in questa release. Timer transitori esclusi dalle copie cloud, sessione attiva e serie conservate. Prima della reinstallazione verifica una revisione cloud e un backup JSON esterno. La copia locale precedente al ripristino resta esportabile dal dispositivo; non protegge dalla reinstallazione. Non usare contemporaneamente piu schede dello stesso browser. Test reale di autenticazione e RLS necessario prima di affidarsi alla funzione.

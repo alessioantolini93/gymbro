@@ -120,3 +120,6 @@ section .secondary-details{margin-bottom:0}
 
 /* Autonomia */
 .plan-item h2{margin:5px 0}.plan-item .row>div:first-child{flex:1;min-width:0}.plan-moves{display:flex;gap:4px;flex-shrink:0}.plan-moves button{min-width:44px;padding:4px 10px}.plan-protocol{border-color:var(--accent)}.plan-block{padding:10px 0;border-top:1px solid var(--line)}
+
+/* Gymbro Cloud */
+.cloud-status small{display:block;margin-top:4px}.cloud-state{font-weight:700}.cloud-state[data-state=synced],.cloud-status [data-state=synced]{color:var(--accent)}.cloud-state[data-state=conflict],.cloud-state[data-state=error],.cloud-state[data-state=offline],.cloud-state[data-state=restore]{color:#ffe09b}
