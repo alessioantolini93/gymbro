@@ -123,3 +123,6 @@ section .secondary-details{margin-bottom:0}
 
 /* Gymbro Cloud */
 .cloud-status small{display:block;margin-top:4px}.cloud-state{font-weight:700}.cloud-state[data-state=synced],.cloud-status [data-state=synced]{color:var(--accent)}.cloud-state[data-state=conflict],.cloud-state[data-state=error],.cloud-state[data-state=offline],.cloud-state[data-state=restore]{color:#ffe09b}
+
+/* Memoria */
+.diary-month{text-transform:capitalize;margin:22px 0 8px;font-size:16px;color:var(--muted)}.diary-entry{padding:0;margin:8px 0}.diary-open{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:12px;background:transparent;border:0;min-height:64px}.diary-day{background:var(--bg);color:var(--accent);border-radius:8px;min-width:42px;padding:10px 6px;text-align:center;font-size:20px;font-weight:800}.diary-text{flex:1;min-width:0;overflow-wrap:anywhere}.diary-text small{display:block;margin-top:3px}.hist-done{min-height:44px}.hist-done.check{color:var(--accent);border-color:var(--accent)}
