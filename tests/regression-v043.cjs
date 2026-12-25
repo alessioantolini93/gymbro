@@ -24,7 +24,7 @@ const edge={touches:[{clientX:12,clientY:100}],target:{closest:()=>null}};
 api.onSwipeStart(edge);api.onSwipeMove({touches:[{clientX:18,clientY:160}],cancelable:true,preventDefault(){throw Error('vertical prevented');}});api.onSwipeEnd({changedTouches:[{clientX:150,clientY:160}]});check(api.libEdit===e.id,'vertical ignored');
 let prevented=false;api.onSwipeStart(edge);api.onSwipeMove({touches:[{clientX:60,clientY:102}],cancelable:true,preventDefault(){prevented=true;}});api.onSwipeEnd({changedTouches:[{clientX:130,clientY:103}]});check(prevented&&api.libEdit===null,'edge swipe back');
 api.importPlan({schema:'gymbro.scheda.v1',nome:'Test plan',esercizi:[{nome:'Synthetic',gruppo:'Gambe',attrezzo:'manubri',serie:[{kg:4,ripetizioni:10},{kg:4,ripetizioni:10}]}]});
-const p=api.db.schede[0];check(api.schede().includes('Esempi e strumenti avanzati')&&api.schede().includes('Visualizza'),'import/plan actions');
+const p=api.db.schede[0];check(!api.schede().includes('Esempi e strumenti avanzati')&&api.schede().includes('data-act="planView"')&&api.schede().includes('Importa JSON'),'import/plan actions');
 click('planView',p.id);check(api.page==='plan'&&api.planView===p.id&&node('#main').innerHTML.includes('2 × 10 rep · 4 kg'),'plan preview');
 click('navBack');check(api.page==='import','plan back');
 api.go('library');click('libEdit',e.id);
@@ -32,7 +32,7 @@ nodes['#libMode']={value:'standard'};nodes['#libEquipEdit']={value:'manubri'};no
 nodes['#libMode'].value='unilaterale';api.updateFactors();check(!nodes['#libFactorWrap'].hidden&&!nodes['#libFactor'].disabled,'factor visible pair');
 nodes['#libEquipEdit'].value='manubrio';api.updateFactors();check(nodes['#libFactorWrap'].hidden,'factor hidden single');
 check(api.libraryEditor().includes('Nomi alternativi')&&api.libraryEditor().includes('Opzioni avanzate'),'advanced editor');
-check(api.settings().includes('data-ui-detail="diagnostics"'),'diagnostics folded');
+check(api.settings().includes('data-go="support"'),'diagnostics moved');api.go('support');check(node('#main').innerHTML.includes('data-ui-detail="diagnostics"'),'diagnostics accessible');
 check(api.db.schede.length===1&&api.db.sessioni.length===0,'navigation does not mutate archive');
 return 'OK: navigation, filters/scroll, unsaved guard, native back, horizontal/vertical swipe, plan preview, conditional factor, collapsed actions, archive';
 }
