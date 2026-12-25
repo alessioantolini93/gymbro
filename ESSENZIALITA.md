@@ -24,3 +24,19 @@ Node >=18; la suite v042 necessita della storia Git v0.4.1. I test simulano DOM,
 Per provare la candidata, usare un'origine separata dalla produzione (es. localhost:8089) con dati sintetici o una copia di lavoro privata, senza collegare l'account Cloud di produzione. Non distribuire la candidata sotto la stessa origine/scope della PWA stabile. Da un clone: `git switch candidate-v0.9`, poi `python3 -m http.server 8089` e aprire http://localhost:8089/. Il collaudo su iPhone richiede un ambiente separato con HTTPS per service worker e wake lock. Non eliminare la PWA operativa.
 
 Checklist: navigazione/ritorno, tastiera e margini iOS, timer, recupero dopo reload/offline, tutte e quattro le modalità, circuiti, RIR, import/export e correzioni, backup e conflitti, grafici. La pubblicazione su main richiede approvazione separata.
+
+## Verbale di verifica della candidata
+
+Sorgente verificato: commit c2f27b0592fadcf9296f965299e74b1ed35acea2 (questo verbale non modifica il codice).
+- v042: 23/23, incluse quattro modalità e timer indipendenti.
+- v043: suite navigazione, filtri, ritorno, gesto laterale, bozze: PASS.
+- v044: suite circuiti/protocolli, suite editor, suite backup/ripristino: PASS (3/3).
+- v050: 12/12.
+- v051: 16/16.
+- v060: 12/12.
+- v070: 12/12.
+- v080/v081: 14/14, incluso rollback dell'archiviazione.
+- v090: 15/15.
+Totale: 104 test enumerati + quattro suite aggregate, nessun errore. Esecuzione del sorgente JS in ambiente simulato con DOM/storage/Cloud fittizi; digest simulato nelle suite Cloud. Controllo sintattico JS e service worker positivo. Non sono stati eseguiti i test su un browser reale o su iPhone, né richieste al Supabase operativo. Il container non riusciva a risolvere github.com per clonare il repository.
+
+Confronto testuale positivo: 26 funzioni centrali (Cloud, combinazioni Armeria, volume, statistiche, normalizzazione, salvataggio retroattivo e import incrementale) identiche a v0.8.1. KEY invariata. Main e stable-v0.8.1 entrambi su f79e17d83fc9dae807ec1634ed2e4e6544b9d377. La candidata resta da collaudare su iPhone prima del merge. La conferma finale usa la finestra nativa con riepilogo testuale, non un nuovo dialog personalizzato; l'editor Protocolli rimane dedicato, mentre tutte le modifiche della scheda sono concentrate nel suo editor. La pulizia CSS è mirata, senza riscrittura integrale delle correzioni iOS.
