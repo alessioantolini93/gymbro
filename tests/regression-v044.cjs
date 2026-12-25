@@ -71,7 +71,8 @@ const click=(act,i,j)=>{for(const fn of handlers.click||[])fn({target:{closest:(
 click('done',0,0);check(a.db.timer.nome==='First'&&a.db.timer.deadline-Date.now()>4000,'superset intermediate rest');
 click('done',1,0);check(a.db.timer.nome==='Second'&&a.db.timer.deadline-Date.now()>34000,'superset round rest');
 const backup=JSON.parse(JSON.stringify(a.db));
-const restore=handlers.change[0];return Promise.resolve(restore({target:{id:'restore',dataset:{},files:[{text:async()=>JSON.stringify({schema:'gymbro.backup.v1',dati:backup})}]}})).then(()=>{check(a.protocols().length===1&&a.db.attiva.blocchi.length===1,'restore protocols and active block');check(a.db.attiva.esercizi[0].reali[0].fatta&&a.total(a.db.attiva)===240,'restore actuals and volume');return 'PASS: superserie timer and complete backup restoration';});
+a.db.attiva.esercizi[0].reali[0].kg=0;a.db.protocolloTest='changed';stored['gymbro.v01']=JSON.stringify(a.db);a.go('backupSettings');
+const restore=handlers.change[0];return Promise.resolve(restore({target:{id:'restore',dataset:{},files:[{text:async()=>JSON.stringify({schema:'gymbro.backup.v1',dati:backup})}]}})).then(()=>{check(a.db.attiva.esercizi[0].reali[0].kg===0,'preview does not restore');click('restoreCommit',0,0);check(a.protocols().length===1&&a.db.attiva.blocchi.length===1,'restore protocols and active block');check(a.db.attiva.esercizi[0].reali[0].fatta&&a.total(a.db.attiva)===240,'restore actuals and volume');return 'PASS: superserie timer and complete backup restoration';});
 }
 
 backupSuite(fs.readFileSync(path.resolve(__dirname,'../app.js'),'utf8')).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
