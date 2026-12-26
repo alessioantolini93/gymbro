@@ -54,3 +54,7 @@ Inizio: data locale, copertina motivazionale del castello, settimana da lunedì 
 
 v0.9.3 — Personalità (Flex)
 Sostituzione dell’icona Calisthenics con il bicipite stilizzato Flex in tutti i punti che utilizzano il simbolo condiviso: Inizio, ultimo allenamento, Schede e Diario. Icona Iron della PWA e logo interno invariati. Nessuna modifica alle funzionalità o ai dati.
+
+
+v0.9.4 — Personalità (Atleta)
+La copertina di Inizio usa esattamente il vettoriale atletico dettagliato dell’intestazione, ingrandito accanto al motto Costruisci la tua forza. Riferimento testuale al castello, calendario, conteggi, sessione attiva e ultimo allenamento invariati. Icona Iron e simbolo Flex invariati.
