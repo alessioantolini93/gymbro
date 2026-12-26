@@ -147,3 +147,8 @@ h1{font-size:28px}h2{font-size:20px}button,input,select,textarea{border-radius:v
 
 .diary-text .ui-icon{width:15px;height:15px}.plan-item .plan-moves{margin:8px 0}.set{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr) 48px}.set.bodyweight{grid-template-columns:25px minmax(0,1fr) 48px}@media(max-width:360px){.set{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 44px}.set.bodyweight{grid-template-columns:20px minmax(0,1fr) 44px}}
 .profile-initial{display:grid;place-items:center;min-width:40px;height:40px;border-radius:50%;background:var(--input);color:var(--accent);font-weight:750;font-size:20px}.arm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.import-summary>div{padding:10px 0;border-bottom:1px solid var(--line)}.import-summary b{font-variant-numeric:tabular-nums;font-size:19px}.import-new b{color:var(--accent)}.import-warn b{color:var(--warn)}.plan-item summary small{overflow-wrap:anywhere}.ui-list .ui-link{min-height:48px}.work-body .actions button,.primary{min-height:48px}
+
+/* Immediatezza: manual clipboard fallback, no persisted content. */
+#jsonCopyDialog{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 32px);width:min(520px,calc(100% - 32px));max-width:100%;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px;z-index:30}
+#jsonCopyDialog::backdrop{background:#0009}
+#jsonCopyDialog textarea{width:100%;min-height:120px;max-height:40dvh;font-size:16px;white-space:pre;overflow:auto;resize:vertical;font-family:ui-monospace,monospace}

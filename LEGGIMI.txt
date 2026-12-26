@@ -42,3 +42,7 @@ Ibridazione: Palestra e Calisthenics condividono il motore di allenamento, libre
 
 
 v0.9 — Essenzialità (ramo candidato): vedere ESSENZIALITA.md per modifiche, verifiche e procedura di collaudo.
+
+
+v0.9.1 — Immediatezza
+Copia JSON per allenamento archiviato, scheda, protocollo salvato e Armeria. Il contenuto coincide con quello del file. Se il browser nega l’accesso agli appunti, selezionare e copiare il testo nella finestra manuale. Nessuna modifica al formato o all’archivio. I backup completi restano esportabili su file.
