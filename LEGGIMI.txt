@@ -46,3 +46,7 @@ v0.9 — Essenzialità (ramo candidato): vedere ESSENZIALITA.md per modifiche, v
 
 v0.9.1 — Immediatezza
 Copia JSON per allenamento archiviato, scheda, protocollo salvato e Armeria. Il contenuto coincide con quello del file. Se il browser nega l’accesso agli appunti, selezionare e copiare il testo nella finestra manuale. Nessuna modifica al formato o all’archivio. I backup completi restano esportabili su file.
+
+
+v0.9.2 — Personalità
+Inizio: data locale, copertina motivazionale del castello, settimana da lunedì a domenica con allenamenti registrati per giorno, conteggi per disciplina e ultimo allenamento. La sessione in corso conserva avanzamento e Riprendi. Icona Iron: manubrio inclinato lime su Titanium, nuova risorsa PNG 192/512 per PWA e Apple Touch Icon. Logo atletico interno invariato. Nessuna modifica ai dati, al Cloud o ai formati JSON.
