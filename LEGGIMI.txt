@@ -50,3 +50,7 @@ Copia JSON per allenamento archiviato, scheda, protocollo salvato e Armeria. Il 
 
 v0.9.2 — Personalità
 Inizio: data locale, copertina motivazionale del castello, settimana da lunedì a domenica con allenamenti registrati per giorno, conteggi per disciplina e ultimo allenamento. La sessione in corso conserva avanzamento e Riprendi. Icona Iron: manubrio inclinato lime su Titanium, nuova risorsa PNG 192/512 per PWA e Apple Touch Icon. Logo atletico interno invariato. Nessuna modifica ai dati, al Cloud o ai formati JSON.
+
+
+v0.9.3 — Personalità (Flex)
+Sostituzione dell’icona Calisthenics con il bicipite stilizzato Flex in tutti i punti che utilizzano il simbolo condiviso: Inizio, ultimo allenamento, Schede e Diario. Icona Iron della PWA e logo interno invariati. Nessuna modifica alle funzionalità o ai dati.
